@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just One Journey ❤️</title>
+
+<style>
+*{box-sizing:border-box;font-family:Poppins,sans-serif}
+body{
+margin:0;height:100vh;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;justify-content:center;align-items:center;
+color:#333;overflow:hidden;
+}
+.card{
+background:#fff;
+width:92%;max-width:380px;
+padding:25px;border-radius:22px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+button{
+padding:12px 24px;
+border:none;border-radius:30px;
+font-size:16px;cursor:pointer;
+background:#ff3b6f;color:#fff;
+margin-top:20px;
+}
+.hidden{display:none}
+#gameArea{
+position:relative;
+height:260px;
+margin-top:15px;
+overflow:hidden;
+}
+.heart{
+position:absolute;
+font-size:26px;
+animation:fall 3s linear forwards;
+}
+@keyframes fall{
+from{top:-30px}
+to{top:260px;opacity:0}
+}
+#noBtn{position:absolute;background:#eee;color:#000}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2 id="title">Hey… ❤️</h2>
+<p id="text">Idi normal question kaadu 🙂</p>
+
+<div id="gameArea" class="hidden"></div>
+
+<button id="mainBtn">Start ▶️</button>
+<button id="noBtn" class="hidden">No 🙄</button>
+</div>
+
+<script>
+let stage = 0;
+let heartsCaught = 0;
+const title = document.getElementById("title");
+const text = document.getElementById("text");
+const mainBtn = document.getElementById("mainBtn");
+const noBtn = document.getElementById("noBtn");
+const gameArea = document.getElementById("gameArea");
+
+mainBtn.onclick = nextStage;
+
+function nextStage(){
+stage++;
+
+if(stage===1){
+title.innerText="Stage 1 ❤️";
+text.innerText="5 hearts collect cheyyi 😌";
+mainBtn.classList.add("hidden");
+gameArea.classList.remove("hidden");
+startHearts();
+}
+
+if(stage===2){
+title.innerText="Oka chinna question 😏";
+text.innerText="Nee favorite enti?";
+mainBtn.innerText="Late night talks 🌙";
+mainBtn.classList.remove("hidden");
+mainBtn.onclick=()=>fakeChoice("Nice choice… naku kuda ade anipinchindi 😌");
+}
+
+if(stage===3){
+title.innerText="Inka okati 👀";
+text.innerText="Kindha No press cheyyi chuddam";
+mainBtn.innerText="Yes 😍";
+mainBtn.onclick=nextStage;
+noBtn.classList.remove("hidden");
+moveNo();
+}
+
+if(stage===4){
+noBtn.classList.add("hidden");
+title.innerText="Koncham vinava…";
+let lines=[
+"Nenu ilantivi normal ga cheyyanu",
+"Kani nuvvu normal kaadu",
+"Idi special ga undali anipinchindi",
+"Endukante nuvvu special ❤️"
+];
+let i=0;
+text.innerText=lines[i];
+mainBtn.innerText="Next ➡️";
+mainBtn.onclick=()=>{
+i++;
+if(i<lines.length) text.innerText=lines[i];
+else nextStage();
+};
+}
+
+if(stage===5){
+title.innerText="Final step 🔒";
+text.innerText="Screen unlock cheyyi";
+let taps=0;
+mainBtn.onclick=()=>{
+taps++;
+if(taps>=6) nextStage();
+else text.innerText="Inka koncham 😌";
+};
+}
+
+if(stage===6){
+title.innerText="Naa Valentine avtava? ❤️";
+text.innerText="";
+mainBtn.innerText="YES 😍";
+mainBtn.onclick=finalYes;
+noBtn.classList.remove("hidden");
+moveNo();
+}
+}
+
+function startHearts(){
+let interval=setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerText="❤️";
+heart.style.left=Math.random()*90+"%";
+heart.onclick=()=>{
+heartsCaught++;
+heart.remove();
+if(heartsCaught>=5){
+clearInterval(interval);
+gameArea.classList.add("hidden");
+nextStage();
+}
+};
+gameArea.appendChild(heart);
+setTimeout(()=>heart.remove(),3000);
+},600);
+}
+
+function fakeChoice(msg){
+text.innerText=msg;
+setTimeout(nextStage,1000);
+}
+
+function moveNo(){
+noBtn.onmouseover=noBtn.ontouchstart=()=>{
+noBtn.style.left=Math.random()*70+"%";
+noBtn.style.top=Math.random()*70+"%";
+};
+}
+
+function finalYes(){
+document.body.innerHTML=`
+<div style="
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;padding:20px;">
+<h1>YAYYY 😍🎉</h1>
+<p>Nuvvu YES cheppadam naku chala special ❤️</p>
+<p>Now direct ga cheppu 😌</p>
+</div>`;
+setTimeout(()=>{
+window.location.href=
+"https://wa.me/?text=I%20said%20YES%20❤️%20Teja%2C%20you%20really%20made%20me%20smile%20🥰";
+},2500);
+}
+</script>
+
+</body>
+</html>
